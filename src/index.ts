@@ -1,3 +1,4 @@
+import { readData } from "./read.ts";
 import { scanProject } from "./scan.ts";
 
 const { files, directories } = await scanProject(
@@ -7,3 +8,8 @@ console.log("Files:", files);
 console.log("directories:", directories);
 console.log("Files count:", files.length);
 console.log("directories count:", directories.length);
+
+const { filePath, data } = await readData(files[1]);
+
+console.log("path: ", filePath);
+console.log("data: \n", data);
