@@ -1,9 +1,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const IGNORED_DIRS = new Set(["node_modules", ".git", "dist", "build"]);
-const IGNORED_FILES = new Set([".DS_Store", ".env", "package-lock.json"]);
-const IGNORED_EXTENSIONS = new Set([".log", ".lock"]);
+const IGNORED_DIRS = new Set(["node_modules", ".git", "dist", "build", "ui"]);
+const IGNORED_FILES = new Set([
+  ".DS_Store",
+  ".env",
+  "package-lock.json",
+  "theme-provider.tsx",
+]);
+const IGNORED_EXTENSIONS = new Set([".log", ".lock", ".svg"]);
 
 function shouldIgnoreFile(fileName: string) {
   if (IGNORED_FILES.has(fileName) || fileName.startsWith(".env")) return true;
