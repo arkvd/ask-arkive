@@ -16,4 +16,4 @@ const { filePath, data } = await readData(
 
 console.log("path: ", filePath);
 // console.log("data: \n", data);
-collectFunctions(data);
+console.log(collectFunctions(filePath, data));

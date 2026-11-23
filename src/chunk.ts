@@ -1,30 +1,55 @@
+import path from "node:path";
 import Parser from "tree-sitter";
 import typescript from "tree-sitter-typescript";
 
 const parser = new Parser();
 
-export function collectFunctions(data: string) {
-  parser.setLanguage(typescript.tsx);
-  console.log("DATA: ", data);
-  const tree = parser.parse(data);
-  const treeNode = tree.rootNode;
-  const nodeFunctionTypes = ["function_declaration", "arrow_function"];
-  const functions = treeNode.descendantsOfType(nodeFunctionTypes);
-  console.log(functions[0].childForFieldName("body")?.text);
-  console.log(functions[0].parent?.childForFieldName("name")?.text);
-  const functionNames = functions.map(
-    (fn) =>
-      fn.childForFieldName("name")?.text ||
-      fn.parent?.childForFieldName("name")?.text,
-  );
-  console.log(functionNames);
+type Grammar = typeof typescript.tsx;
 
-  // DEBUG
-  // console.log(treeNode.hasError);
-  // console.log(treeNode.toString());
+export type Chunk = {
+  filePath: string;
+  name: string;
+  startLine: number;
+  endLine: number;
+  text: string;
+};
+
+const grammars: Record<string, Grammar> = {
+  ".ts": typescript.typescript,
+  ".tsx": typescript.tsx,
+};
+
+function getGrammar(filePath: string): Grammar | undefined {
+  const ext = path.extname(filePath).toLowerCase();
+  return grammars[ext];
 }
 
-// const tree = parser.parse(sourceCode);
-// console.log(tree.rootNode.toString());
-// const callExpression = tree?.rootNode?.child(1).firstChild;
-// console.log(callExpression);
+export function collectFunctions(filePath: string, data: string): Chunk[] {
+  const grammar = getGrammar(filePath);
+  if (!grammar) return [];
+  parser.setLanguage(grammar);
+
+  const tree = parser.parse(data);
+  const nodeFunctionTypes = ["function_declaration", "arrow_function"];
+  const functions = tree.rootNode.descendantsOfType(nodeFunctionTypes);
+
+  const chunks: Chunk[] = [];
+
+  for (const fn of functions) {
+    const name =
+      fn.childForFieldName("name")?.text ||
+      fn.parent?.childForFieldName("name")?.text;
+
+    if (!name) continue;
+
+    chunks.push({
+      filePath,
+      name,
+      startLine: fn.startPosition.row + 1,
+      endLine: fn.endPosition.row + 1,
+      text: fn.text,
+    });
+  }
+
+  return chunks;
+}
