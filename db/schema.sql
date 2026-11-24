@@ -5,7 +5,7 @@ CREATE TABLE chunks (
     file_path text not null,
     name text not null,
     code text not null,
-    embedding vector(768) not null,
+    embedding vector(1536) not null,
     start_line int not null,
     end_line int not null
 );
