@@ -1,10 +1,10 @@
 import { ollama } from "ai-sdk-ollama";
 import { embed, embedMany } from "ai";
 
-export async function embedChunk(data: string) {
+export async function embedChunk(text: string) {
   const { embedding } = await embed({
     model: ollama.embedding("nomic-embed-text"),
-    value: data,
+    value: text,
   });
 
   return embedding;
