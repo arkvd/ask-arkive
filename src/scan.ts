@@ -1,12 +1,21 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const IGNORED_DIRS = new Set(["node_modules", ".git", "dist", "build", "ui"]);
+const IGNORED_DIRS = new Set([
+  "node_modules",
+  ".git",
+  "dist",
+  "build",
+  "ui",
+  "media",
+  "assets",
+]);
 const IGNORED_FILES = new Set([
   ".DS_Store",
   ".env",
   "package-lock.json",
   "theme-provider.tsx",
+  "raycast-env.d.ts",
 ]);
 const IGNORED_EXTENSIONS = new Set([".log", ".lock", ".svg"]);
 
