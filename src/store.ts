@@ -6,7 +6,7 @@ import pgvector from "pgvector/pg";
 export async function storeChunks(chunks: Chunk[]) {
   for (const chunk of chunks) {
     const { filePath, name, startLine, endLine, text } = chunk;
-    const embedding = await embedChunk(text);
+    const embedding = await embedChunk(` ${filePath} ${name} ${text} `);
 
     const query =
       "insert into chunks (file_path, name, code, embedding, start_line, end_line) values ($1, $2, $3, $4, $5, $6)";
