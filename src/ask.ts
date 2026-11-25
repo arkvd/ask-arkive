@@ -10,12 +10,12 @@ export async function ask(question: string) {
   console.time("Retrieving done in");
   console.log();
   const query =
-    "SELECT file_path, name, code, start_line, end_line, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 5;";
+    "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 5;";
   const response = await db.query(query, [pgvector.toSql(embedding)]);
   const context = response.rows
     .map(
       (res) =>
-        `file: ${res.file_path} | function: ${res.name} | lines ${res.start_line}-${res.end_line} | \n  ${res.code}`,
+        `project: ${res.project} file: ${res.file_path} | function: ${res.name} | lines ${res.start_line}-${res.end_line} | \n  ${res.code}`,
     )
     .join("\n\n");
   console.timeEnd("Retrieving done in");
@@ -29,10 +29,10 @@ export async function ask(question: string) {
 
       How to answer:
       - Start with a one-sentence direct answer. Then add 1–4 sentences of detail, or a short list for step-by-step flows.
-      - Call each project by its name, which is the first folder in its file paths (e.g. clocked/... → "Clocked").
+      - Call each project by the name given in the "project:" label of the code context (e.g. "Clocked", "RAM Monitor"). Never invent a project name.
       - When the code shows a real skill (for example authentication, input validation, ownership checks, database design), say what it demonstrates in one short line. Only claim skills the code actually shows. Never exaggerate.
       - Plain language by default. Add technical detail if the question is technical.
-      - Name the function and file each point comes from. Show paths from the project folder (e.g. clocked/client/src/App.tsx), never full computer paths like /Users/...
+      - Name the function and the file each point comes from. Use only the file name (e.g. Dashboard.tsx), never a folder path.
       - Light Markdown is fine (bold, inline code, lists).
 
       Limits:

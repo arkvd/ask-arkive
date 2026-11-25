@@ -7,5 +7,6 @@ CREATE TABLE chunks (
     code text not null,
     embedding vector(1536) not null,
     start_line int not null,
-    end_line int not null
+    end_line int not null,
+    project text not null
 );

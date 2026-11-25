@@ -12,6 +12,7 @@ export type Chunk = {
   startLine: number;
   endLine: number;
   text: string;
+  project: string;
 };
 
 const grammars: Record<string, Grammar> = {
@@ -24,7 +25,11 @@ function getGrammar(filePath: string): Grammar | undefined {
   return grammars[ext];
 }
 
-export function collectFunctions(filePath: string, data: string): Chunk[] {
+export function collectFunctions(
+  filePath: string,
+  data: string,
+  projectName: string,
+): Chunk[] {
   const grammar = getGrammar(filePath);
   if (!grammar) return [];
   parser.setLanguage(grammar);
@@ -48,6 +53,7 @@ export function collectFunctions(filePath: string, data: string): Chunk[] {
       startLine: fn.startPosition.row + 1,
       endLine: fn.endPosition.row + 1,
       text: fn.text,
+      project: projectName,
     });
   }
 

@@ -3,24 +3,33 @@ import { readData } from "./read.ts";
 import { scanProject } from "./scan.ts";
 import { storeChunks } from "./store.ts";
 
-const { files, directories } = await scanProject(
-  "/Users/arkive/Projects/clocked/",
-);
+const projectPaths = [
+  {
+    path: "/Users/arkive/Projects/clocked/",
+    name: "Clocked",
+  },
+  {
+    path: "/Users/arkive/Projects/raycast-ram/",
+    name: "RAM Monitor",
+  },
+];
 
-const chunks: Chunk[] = [];
+for (const projectPath of projectPaths) {
+  const { files, directories } = await scanProject(projectPath.path);
 
-for (const file of files) {
-  const { filePath, data } = await readData(file);
-  const functions = collectFunctions(filePath, data);
-  chunks.push(...functions);
+  const chunks: Chunk[] = [];
+
+  for (const file of files) {
+    const { filePath, data } = await readData(file);
+    const functions = collectFunctions(filePath, data, projectPath.name);
+    chunks.push(...functions);
+  }
+  await storeChunks(chunks);
+
+  console.log("Files:", files);
+  console.log("directories:", directories);
+
+  console.log("Files count:", files.length);
+  console.log("Directories count:", directories.length);
+  console.log("Functions count:", chunks.length);
 }
-await storeChunks(chunks);
-
-// console.log("Files:", files);
-// console.log("directories:", directories);
-// console.log(allFunctions);
-
-console.log("Files count:", files.length);
-console.log("Directories count:", directories.length);
-console.log("Functions count:", chunks.length);
-// console.log("Embedded Functions count:", embeddings.length);
