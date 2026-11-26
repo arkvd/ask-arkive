@@ -1,4 +1,4 @@
-import { collectFunctions, type Chunk } from "./chunk.ts";
+import { collectChunks, type Chunk } from "./chunk.ts";
 import { readData } from "./read.ts";
 import { scanProject } from "./scan.ts";
 import { storeChunks } from "./store.ts";
@@ -21,8 +21,8 @@ for (const projectPath of projectPaths) {
 
   for (const file of files) {
     const { filePath, data } = await readData(file);
-    const functions = collectFunctions(filePath, data, projectPath.name);
-    chunks.push(...functions);
+    const fileChunks = collectChunks(filePath, data, projectPath.name);
+    chunks.push(...fileChunks);
   }
   await storeChunks(chunks);
 
@@ -31,5 +31,5 @@ for (const projectPath of projectPaths) {
 
   console.log("Files count:", files.length);
   console.log("Directories count:", directories.length);
-  console.log("Functions count:", chunks.length);
+  console.log("Chunks count:", chunks.length);
 }

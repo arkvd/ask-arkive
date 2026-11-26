@@ -59,3 +59,51 @@ export function collectFunctions(
 
   return chunks;
 }
+
+export function collectSections(
+  filePath: string,
+  data: string,
+  projectName: string,
+): Chunk[] {
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext !== ".md") return [];
+
+  const sections = data.split(/(?=^#{1,2}\s)/m);
+  const chunks: Chunk[] = [];
+  let line = 1;
+
+  for (const section of sections) {
+    const newlines = (section.match(/\n/g) ?? []).length;
+    const firstLine = section.split("\n")[0];
+    const isHeading = /^#{1,2}\s/.test(firstLine);
+    const name = isHeading
+      ? firstLine.replace(/^#{1,2}\s+/, "").trim()
+      : "intro";
+    const text = section.trim();
+
+    if (text) {
+      chunks.push({
+        filePath,
+        name,
+        startLine: line,
+        endLine: line + newlines - (section.endsWith("\n") ? 1 : 0),
+        text,
+        project: projectName,
+      });
+    }
+
+    line += newlines;
+  }
+  return chunks;
+}
+
+export function collectChunks(
+  filePath: string,
+  data: string,
+  projectName: string,
+): Chunk[] {
+  const ext = path.extname(filePath).toLowerCase();
+
+  if (ext === ".md") return collectSections(filePath, data, projectName);
+  else return collectFunctions(filePath, data, projectName);
+}

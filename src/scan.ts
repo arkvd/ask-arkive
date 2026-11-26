@@ -16,6 +16,7 @@ const IGNORED_FILES = new Set([
   "package-lock.json",
   "theme-provider.tsx",
   "raycast-env.d.ts",
+  "CHANGELOG.md",
 ]);
 const IGNORED_EXTENSIONS = new Set([".log", ".lock", ".svg"]);
 
