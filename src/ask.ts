@@ -56,7 +56,7 @@ export async function ask(question: string) {
   console.timeEnd("Question answered in");
 
   const testQuery =
-    "SELECT name, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 10;";
+    "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 10;";
   const testResponse = await db.query(testQuery, [pgvector.toSql(embedding)]);
   console.log(testResponse.rows);
 
