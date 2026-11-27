@@ -3,7 +3,7 @@ import { readData } from "./read.ts";
 import { scanProject } from "./scan.ts";
 import { storeChunks } from "./store.ts";
 
-const projectPaths = [
+const projects = [
   {
     path: "/Users/arkive/Projects/clocked/",
     name: "Clocked",
@@ -14,14 +14,14 @@ const projectPaths = [
   },
 ];
 
-for (const projectPath of projectPaths) {
-  const { files, directories } = await scanProject(projectPath.path);
+for (const project of projects) {
+  const { files, directories } = await scanProject(project.path);
 
   const chunks: Chunk[] = [];
 
   for (const file of files) {
     const { filePath, data } = await readData(file);
-    const fileChunks = collectChunks(filePath, data, projectPath.name);
+    const fileChunks = collectChunks(filePath, data, project.name);
     chunks.push(...fileChunks);
   }
   await storeChunks(chunks);
