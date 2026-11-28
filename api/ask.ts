@@ -1,8 +1,5 @@
 import { ask } from "../src/ask.ts";
-
-interface IBody {
-  question: string;
-}
+import type { IBody } from "../src/types.ts";
 
 const CORSHeaders = {
   "Access-Control-Allow-Origin": "http://localhost:5173",
@@ -19,6 +16,6 @@ export async function OPTIONS() {
 
 export async function POST(request: Request) {
   const body: IBody = await request.json();
-  const result = await ask(body.question);
+  const result = await ask(body);
   return Response.json({ answer: result }, { headers: CORSHeaders });
 }

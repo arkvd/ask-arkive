@@ -3,12 +3,10 @@ import { generateText } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { db } from "./config/db.ts";
 import pgvector from "pgvector/pg";
+import type { IBody } from "./types.ts";
 
-const questions: string[] = ["What's RAM Monitor?"];
-
-export async function ask(question: string) {
-  questions.push(question);
-  const mergeQuestions = questions.join(". ");
+export async function ask({ question, history }: IBody) {
+  const mergeQuestions = [...history, question].join(" ");
   console.log(mergeQuestions);
   const embeddings = await embedChunk(mergeQuestions);
 
