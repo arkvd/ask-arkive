@@ -4,14 +4,19 @@ import { openai } from "@ai-sdk/openai";
 import { db } from "./config/db.ts";
 import pgvector from "pgvector/pg";
 
+const questions: string[] = ["What's RAM Monitor?"];
+
 export async function ask(question: string) {
-  const embedding = await embedChunk(question);
+  questions.push(question);
+  const mergeQuestions = questions.join(". ");
+  console.log(mergeQuestions);
+  const embeddings = await embedChunk(mergeQuestions);
 
   console.time("Retrieving done in");
   console.log();
   const query =
     "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 5;";
-  const response = await db.query(query, [pgvector.toSql(embedding)]);
+  const response = await db.query(query, [pgvector.toSql(embeddings)]);
   const context = response.rows
     .map(
       (res) =>
@@ -57,8 +62,8 @@ export async function ask(question: string) {
 
   const testQuery =
     "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 10;";
-  const testResponse = await db.query(testQuery, [pgvector.toSql(embedding)]);
-  console.log(testResponse.rows);
+  const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
+  console.table(testResponse.rows);
 
   return text;
 }
