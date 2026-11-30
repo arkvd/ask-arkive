@@ -12,6 +12,10 @@ const projects = [
     path: "/Users/arkive/Projects/raycast-ram/",
     name: "RAM Monitor",
   },
+  {
+    path: "/Users/arkive/Projects/about-me/",
+    name: "About me",
+  },
 ];
 
 for (const project of projects) {
