@@ -8,3 +8,4 @@ function required(name: string): string {
 
 export const DATABASE = required("DATABASE_URL");
 export const OPENAI_API_KEY = required("OPENAI_API_KEY");
+export const COHERE_API_KEY = required("COHERE_API_KEY");

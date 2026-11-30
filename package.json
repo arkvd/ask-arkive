@@ -16,8 +16,9 @@
     "vercel": "^65.2.0"
   },
   "dependencies": {
+    "@ai-sdk/cohere": "^4.0.89",
     "@ai-sdk/openai": "^4.0.123",
-    "ai": "^7.0.180",
+    "ai": "^7.0.185",
     "ai-sdk-ollama": "^4.6.3",
     "pg": "^8.23.1",
     "pgvector": "^0.3.1",

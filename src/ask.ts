@@ -1,6 +1,7 @@
 import { embedChunk } from "./embed.ts";
-import { generateText } from "ai";
+import { generateText, rerank } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { cohere } from "@ai-sdk/cohere";
 import { db } from "./config/db.ts";
 import pgvector from "pgvector/pg";
 import type { IBody } from "./types.ts";
@@ -13,15 +14,24 @@ export async function ask({ question, history }: IBody) {
   console.time("Retrieving done in");
   console.log();
   const query =
-    "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 5;";
+    "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const response = await db.query(query, [pgvector.toSql(embeddings)]);
-  const context = response.rows
+  console.timeEnd("Retrieving done in");
+
+  console.time("Reranking done in");
+  const { ranking } = await rerank({
+    model: cohere.reranking("rerank-v5.0-fast"),
+    documents: response.rows,
+    query: question,
+    topN: 10,
+  });
+  const context = ranking
     .map(
       (res) =>
-        `project: ${res.project} | file: ${res.file_path} | name: ${res.name} | lines ${res.start_line}-${res.end_line} | \n  ${res.code}`,
+        `project: ${res.document.project} | file: ${res.document.file_path} | name: ${res.document.name} | lines ${res.document.start_line}-${res.document.end_line} | \n  ${res.document.code}`,
     )
     .join("\n\n");
-  console.timeEnd("Retrieving done in");
+  console.timeEnd("Reranking done in");
 
   console.time("Question answered in");
 
@@ -59,9 +69,10 @@ export async function ask({ question, history }: IBody) {
   console.timeEnd("Question answered in");
 
   const testQuery =
-    "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 10;";
+    "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
   console.table(testResponse.rows);
+  console.table(ranking);
 
   return text;
 }
