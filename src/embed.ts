@@ -1,22 +1,19 @@
-import { embed, embedMany } from "ai";
+import { embed } from "ai";
 import { openai } from "@ai-sdk/openai";
+import { HttpError } from "./utils.ts";
 
 export async function embedChunk(text: string) {
   console.time("Embedding done in");
-  const { embedding } = await embed({
-    model: openai.embedding("text-embedding-3-small"),
-    value: text,
-  });
+  try {
+    const { embedding } = await embed({
+      model: openai.embedding("text-embedding-3-small"),
+      value: text,
+    });
 
-  console.timeEnd("Embedding done in");
-  return embedding;
-}
-
-export async function embedManyChunk(texts: string[]) {
-  const { embeddings } = await embedMany({
-    model: openai.embedding("text-embedding-3-small"),
-    values: texts,
-  });
-
-  return embeddings;
+    console.timeEnd("Embedding done in");
+    return embedding;
+  } catch (error) {
+    console.error(error);
+    throw new HttpError("Service failed", 500);
+  }
 }
