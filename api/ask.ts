@@ -2,6 +2,7 @@ import z from "zod";
 import { ask } from "../src/ask.ts";
 import type { IBody } from "../src/types.ts";
 import { HttpError } from "../src/utils.ts";
+import { ALLOWED_ORIGIN } from "../src/config/env.ts";
 
 const RequestSchema = z.object({
   question: z.string().max(300, "Question can be at most 300 characters."),
@@ -13,7 +14,7 @@ const RequestSchema = z.object({
 });
 
 const CORSHeaders = {
-  "Access-Control-Allow-Origin": "http://localhost:5173",
+  "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
