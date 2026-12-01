@@ -9,6 +9,7 @@ const IGNORED_DIRS = new Set([
   "ui",
   "media",
   "assets",
+  ".vercel",
 ]);
 const IGNORED_FILES = new Set([
   ".DS_Store",
