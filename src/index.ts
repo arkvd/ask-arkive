@@ -16,6 +16,10 @@ const projects = [
     path: "/Users/arkive/Projects/about-me/",
     name: "About me",
   },
+  {
+    path: "/Users/arkive/Projects/ask-arkive/",
+    name: "Ask Arkive",
+  },
 ];
 
 for (const project of projects) {
