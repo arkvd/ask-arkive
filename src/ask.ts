@@ -12,7 +12,6 @@ export async function ask({ question, history }: IBody) {
   const embeddings = await embedChunk(mergeQuestions);
 
   console.time("Retrieving done in");
-  console.log();
   const query =
     "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const response = await db.query(query, [pgvector.toSql(embeddings)]);
@@ -71,8 +70,8 @@ export async function ask({ question, history }: IBody) {
   const testQuery =
     "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
-  console.table(testResponse.rows);
-  console.table(ranking);
+  // console.table(testResponse.rows);
+  // console.table(ranking);
 
   return text;
 }
