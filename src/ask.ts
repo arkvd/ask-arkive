@@ -20,16 +20,14 @@ export async function ask({ question, history }: IBody) {
   console.time("Reranking done in");
   const { ranking } = await rerank({
     model: cohere.reranking("rerank-v5.0-fast"),
-    documents: response.rows,
+    documents: response.rows.map(
+      (row) =>
+        `project: ${row.project} | file: ${row.file_path} | name: ${row.name} | lines ${row.start_line}-${row.end_line} | \n  ${row.code}`,
+    ),
     query: question,
     topN: 10,
   });
-  const context = ranking
-    .map(
-      (res) =>
-        `project: ${res.document.project} | file: ${res.document.file_path} | name: ${res.document.name} | lines ${res.document.start_line}-${res.document.end_line} | \n  ${res.document.code}`,
-    )
-    .join("\n\n");
+  const context = ranking.map((rank) => rank.document).join("\n\n");
   console.timeEnd("Reranking done in");
 
   console.time("Question answered in");
@@ -70,8 +68,9 @@ export async function ask({ question, history }: IBody) {
   const testQuery =
     "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
-  // console.table(testResponse.rows);
-  // console.table(ranking);
+  console.table(testResponse.rows);
+  const withoutDocs = ranking.map(({ document, ...rest }) => rest);
+  console.table(withoutDocs);
 
   return text;
 }
