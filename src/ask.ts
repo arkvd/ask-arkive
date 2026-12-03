@@ -65,12 +65,12 @@ export async function ask({ question, history }: IBody) {
 
   console.timeEnd("Question answered in");
 
-  const testQuery =
-    "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
-  const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
-  console.table(testResponse.rows);
-  const withoutDocs = ranking.map(({ document, ...rest }) => rest);
-  console.table(withoutDocs);
+  // const testQuery =
+  //   "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
+  // const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
+  // console.table(testResponse.rows);
+  // const withoutDocs = ranking.map(({ document, ...rest }) => rest);
+  // console.table(withoutDocs);
 
   return text;
 }

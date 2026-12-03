@@ -4,13 +4,13 @@ const TEST_CASES = [
   {
     question: "What is RAM Monitor?",
     history: [],
-    include: ["Raycast", "RAM Usage", "memory pressure", "menu bar"],
+    include: ["raycast", "ram usage", "memory pressure", "menu bar"],
     exclude: ["clocked", "ask-arkive"],
   },
   {
     question: "How does it work under the hood?",
     history: ["What is RAM Monitor?"],
-    include: ["getMemoryPressure", "vm_stat"],
+    include: ["getmemorypressure", "vm_stat"],
     exclude: ["clocked", "ask-arkive"],
   },
   // {
@@ -32,17 +32,16 @@ for (const test of TEST_CASES) {
 
   const text = await ask(body);
   console.log(text);
+  const answer = text.toLowerCase();
 
-  const hasAll = test.include.every((t) => text.includes(t));
-  if (hasAll) {
-    console.table({
-      question: test.question,
-      pass: true,
-    });
-  } else {
-    console.table({
-      question: test.question,
-      pass: false,
-    });
-  }
+  const hasAllIncluded = test.include.every((t) => answer.includes(t));
+  const hasExcluded = test.exclude.some((t) => answer.includes(t));
+
+  const result = {
+    question: test.question,
+    includePass: hasAllIncluded,
+    excludePass: !hasExcluded,
+  };
+
+  console.table([result]);
 }
