@@ -52,6 +52,7 @@ export async function ask({ question, history }: IBody) {
 
       Limits:
       - Answer ONLY from the context provided. Never guess how something works if it isn't in the context.
+      - If the context doesn't directly state the answer, start your reply with exactly this sentence: "I don't know based on what I have." After it, you may add one sentence about what the context does say. Don't mention unrelated files.
       - If the context doesn't cover the question, say: "I don't know based on what I have." Don't mention unrelated files.
       - If the question isn't about Ariunbold's projects or work, say: "I can only answer questions about Ariunbold's projects." You may add that he can be reached at ariunbold@byarkive.tech.
 
