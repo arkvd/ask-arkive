@@ -12,7 +12,6 @@ export async function ask({ question, history }: IBody) {
   const embeddings = await embedChunk(mergeQuestions);
 
   console.time("Retrieving done in");
-  console.log();
   const query =
     "SELECT file_path, name, code, start_line, end_line, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
   const response = await db.query(query, [pgvector.toSql(embeddings)]);
@@ -53,6 +52,7 @@ export async function ask({ question, history }: IBody) {
 
       Limits:
       - Answer ONLY from the context provided. Never guess how something works if it isn't in the context.
+      - If the context doesn't directly state the answer, start your reply with exactly this sentence: "I don't know based on what I have." After it, you may add one sentence about what the context does say. Don't mention unrelated files.
       - If the context doesn't cover the question, say: "I don't know based on what I have." Don't mention unrelated files.
       - If the question isn't about Ariunbold's projects or work, say: "I can only answer questions about Ariunbold's projects." You may add that he can be reached at ariunbold@byarkive.tech.
 
@@ -66,12 +66,12 @@ export async function ask({ question, history }: IBody) {
 
   console.timeEnd("Question answered in");
 
-  const testQuery =
-    "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
-  const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
-  console.table(testResponse.rows);
-  const withoutDocs = ranking.map(({ document, ...rest }) => rest);
-  console.table(withoutDocs);
+  // const testQuery =
+  //   "SELECT name, project, embedding <=> $1 as distance FROM chunks ORDER BY distance LIMIT 25;";
+  // const testResponse = await db.query(testQuery, [pgvector.toSql(embeddings)]);
+  // console.table(testResponse.rows);
+  // const withoutDocs = ranking.map(({ document, ...rest }) => rest);
+  // console.table(withoutDocs);
 
   return text;
 }
