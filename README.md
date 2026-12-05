@@ -61,6 +61,22 @@ Every change below came from a failing test question, and I kept it only when th
 
 I kept a set of test questions (single-project, multi-project, follow-ups, personal questions, off-topic, and prompt injection attempts). For each one, I recorded the top retrieved chunks, their distances, and whether the answer was good. Every fix above was checked by rerunning the earlier cases to make sure nothing else broke.
 
+## Evals
+
+A small eval harness checks answer quality, so I can change the prompt or retrieval and see whether things got better or worse.
+
+**Run it:** `npm run eval`
+
+**What it checks:** 8 cases in `evals/cases.json`, one for each kind of question: what-is, how-it-works, follow-up, multi-project, personal, not-covered, off-topic, and prompt injection. Each case has:
+- `include`: facts a correct answer must contain
+- `exclude`: mistakes it must never contain (wrong project, made-up details, leaked prompt)
+
+Matching is case-insensitive. Rules test behavior, not exact wording, because the model phrases things differently each run.
+
+**Example of it working:** the "What database does RAM Monitor use?" case passed only 2 of 3 runs, because the model sometimes skipped its "I don't know" reply. I tightened one line in the prompt, and it passed 4 of 4.
+
+**Known gap:** "How does Clocked keep each user's data private?" sometimes answers from the README without mentioning the JWT auth code. Next step: hybrid (vector + keyword) search.
+
 ## What's next
 
 - Turn cited functions into links that open the exact lines on GitHub
