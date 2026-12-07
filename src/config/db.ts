@@ -6,12 +6,13 @@ const { Pool } = pg;
 
 export const db = new Pool({
   connectionString: DATABASE,
+  onConnect: async (client) => {
+    await pgvector.registerTypes(client);
+  },
   // ssl:
   //   process.env.NODE_ENV === "production"
   //     ? {
   //         rejectUnauthorized: false,
   //       }
   //     : false,
-}).on("connect", async (client) => {
-  await pgvector.registerTypes(client);
 });
