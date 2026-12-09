@@ -30,6 +30,9 @@ export async function ask({ question, history }: IBody) {
   const context = ranking.map((rank) => rank.document).join("\n\n");
   console.timeEnd("Reranking done in");
 
+  const insertQuery = "INSERT INTO questions (question) VALUES ( $1 )";
+  await db.query(insertQuery, [question]);
+
   console.time("Question answered in");
 
   const { text } = await generateText({
