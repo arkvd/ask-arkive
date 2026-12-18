@@ -92,5 +92,17 @@
     "history": [],
     "include": ["mongolia", "niagara"],
     "exclude": []
+  },
+  {
+    "question": "Does Clocked work with AI assistants like Claude?",
+    "history": [],
+    "include": ["mcp", "shift", "claude"],
+    "exclude": ["ram monitor", "ask-arkive", "i don't know"]
+  },
+  {
+    "question": "What bug did building the MCP server reveal in Clocked?",
+    "history": [],
+    "include": ["timestamptz", "utc", "date"],
+    "exclude": ["ram monitor", "i don't know"]
   }
 ]
