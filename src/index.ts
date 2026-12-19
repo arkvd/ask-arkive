@@ -5,6 +5,10 @@ import { storeChunks } from "./store.ts";
 
 const projects = [
   {
+    path: "/Users/arkive/Projects/hotel-revenue-report",
+    name: "Hotel Revenue Report",
+  },
+  {
     path: "/Users/arkive/Projects/clocked/",
     name: "Clocked",
   },
