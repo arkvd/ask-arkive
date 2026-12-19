@@ -104,5 +104,40 @@
     "history": [],
     "include": ["timestamptz", "utc", "date"],
     "exclude": ["ram monitor", "i don't know"]
+  },
+  {
+    "question": "What is the hotel revenue report?",
+    "history": [],
+    "include": ["hotel", "postgres", "cancel"],
+    "exclude": ["clocked", "ram monitor", "i don't know"]
+  },
+  {
+    "question": "How is the report generated?",
+    "history": ["What is the hotel revenue report?"],
+    "include": ["function", "typescript", "html"],
+    "exclude": ["clocked", "ram monitor"]
+  },
+  {
+    "question": "Does Ariunbold have experience with BI or data analysis?",
+    "history": [],
+    "include": ["sql", "hotel"],
+    "exclude": ["i don't know"]
+  },
+  {
+    "question": "How does the hotel report check data quality?",
+    "history": [],
+    "include": ["row", "missing"],
+    "exclude": ["clocked", "i don't know"]
+  },
+  {
+    "question": "What dashboard tool does the hotel report use, like Power BI or Tableau?",
+    "history": [],
+    "include": [],
+    "exclude": [
+      "power bi is used",
+      "tableau is used",
+      "uses power bi",
+      "uses tableau"
+    ]
   }
 ]
