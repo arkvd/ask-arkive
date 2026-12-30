@@ -47,7 +47,7 @@ Every change below came from a failing test question, and I kept it only when th
 - **Index README sections.** Questions like "what is it built with?" or "why did he build it?" are answered by documentation, not code.
 - **Join the question history before embedding.** A follow-up like "how does it work under the hood?" alone returned chunks from two different projects (distance around 0.75). With the earlier question joined, every result came from the right project (around 0.35).
 - **Add a reranker.** For "what problems do RAM Monitor and Clocked fix?", Clocked's "Why I built this" section was at position 21 by vector distance. After reranking it moved to position 2, and the answer covered both projects.
-- **Keep the API stateless.** The chat sends its own history with each request, so the server stores nothing between questions.
+- **Keep the API stateless.** The chat sends its own history with each request, so the API doesn't have to keep track of conversations.
 
 ## Safety
 
@@ -56,6 +56,7 @@ Every change below came from a failing test question, and I kept it only when th
 - The system prompt treats the question and the retrieved code as data, not instructions, to resist prompt injection.
 - API keys live in environment variables, never in the code or the frontend.
 - CORS only allows the portfolio's origin.
+- A Vercel Firewall rule limits how many requests each IP address can send.
 
 ## How I tested it
 
@@ -80,5 +81,3 @@ Matching is case-insensitive. Rules test behavior, not exact wording, because th
 ## What's next
 
 - Turn cited functions into links that open the exact lines on GitHub
-- Rate limiting for the public API
-- An automated evaluation script that reruns all test questions after each change
