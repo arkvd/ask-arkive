@@ -67,7 +67,7 @@ A small eval harness checks answer quality, so I can change the prompt or retrie
 
 **Run it:** `npm run eval`
 
-**What it checks:** 8 cases in `evals/cases.json`, one for each kind of question: what-is, how-it-works, follow-up, multi-project, personal, not-covered, off-topic, and prompt injection. Each case has:
+**What it checks:** 22 cases in `evals/cases.json`, one for each kind of question: what-is, how-it-works, follow-up, multi-project, personal, not-covered, off-topic, and prompt injection. Each case has:
 - `include`: facts a correct answer must contain
 - `exclude`: mistakes it must never contain (wrong project, made-up details, leaked prompt)
 
