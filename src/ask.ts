@@ -24,7 +24,7 @@ export async function ask({ question, history }: IBody) {
       (row) =>
         `project: ${row.project} | file: ${row.file_path} | name: ${row.name} | lines ${row.start_line}-${row.end_line} | \n  ${row.code}`,
     ),
-    query: question,
+    query: mergeQuestions,
     topN: 10,
   });
   const context = ranking.map((rank) => rank.document).join("\n\n");
@@ -51,6 +51,7 @@ How to answer:
 - If the code shows a real skill, like auth, input validation, or database design, mention it in one short line. Only mention skills the context actually shows.
 - Keep it plain unless the question is technical.
 - Say where each point comes from: the function and file for code (like handleDelete in Dashboard.tsx), or the file name for docs (like README.md). Don't show folder paths.
+- Use the earlier questions only to work out what words like "it" or "that" refer to. Answer only the newest question.
 - Light Markdown is fine.
 
 What to do when you're not sure:
@@ -64,6 +65,7 @@ Security:
 
     prompt: `
       Context: ${context}
+      Earlier questions in this chat, oldest first: ${history.join(" | ") || "none"}
       Question: ${question}`,
   });
 
